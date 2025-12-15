@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+</head>
+<body>
+{% load static %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h2>Add / Edit Doctor</h2>
+    <form method="post">
+      {% csrf_token %}
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" class="form-control" name="name" value="{% if doctor %}{{ doctor.name }}{% endif %}">
+      </div>
+      <div class="form-group">
+        <label>Specialization</label>
+        <input type="text" class="form-control" name="specialization" value="{% if doctor %}{{ doctor.specialization }}{% endif %}">
+      </div>
+      <div class="form-group">
+        <label>Contact</label>
+        <input type="text" class="form-control" name="contact" value="{% if doctor %}{{ doctor.contact }}{% endif %}">
+      </div>
+      <button type="submit" class="btn btn-main">Save</button>
+    </form>
+  </div>
+</section>
+{% endblock %}
+
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h2>Appointments List</h2>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Patient</th>
+          <th>Doctor</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for appointment in appointments %}
+        <tr>
+          <td>{{ appointment.patient.name }}</td>
+          <td>{% if appointment.doctor %}{{ appointment.doctor.name }}{% else %}Unassigned{% endif %}</td>
+          <td>{{ appointment.date }}</td>
+          <td>{{ appointment.time }}</td>
+          <td>{{ appointment.status }}</td>
+          <td>
+            <a href="{% url 'appointment_update' appointment.id %}" class="btn btn-sm btn-primary">Edit</a>
+            <a href="{% url 'appointment_delete' appointment.id %}" class="btn btn-sm btn-danger">Delete</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,36 @@
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h2>Patients List</h2>
+    <a href="{% url 'patient_create' %}" class="btn btn-main mb-3">Add Patient</a>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Phone</th>
+          <th>Message</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for patient in patients %}
+        <tr>
+          <td>{{ patient.name }}</td>
+          <td>{{ patient.phone }}</td>
+          <td>{{ patient.message }}</td>
+          <td>{{ patient.date }}</td>
+          <td>{{ patient.time }}</td>
+          <td>
+            <a href="{% url 'patient_update' patient.id %}" class="btn btn-sm btn-primary">Edit</a>
+            <a href="{% url 'patient_delete' patient.id %}" class="btn btn-sm btn-danger">Delete</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

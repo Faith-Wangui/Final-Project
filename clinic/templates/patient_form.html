@@ -1,0 +1,32 @@
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h2>{% if patient %}Edit Patient{% else %}Add Patient{% endif %}</h2>
+    <form method="post">
+      {% csrf_token %}
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" class="form-control" name="name" value="{% if patient %}{{ patient.name }}{% endif %}">
+      </div>
+      <div class="form-group">
+        <label>Phone</label>
+        <input type="text" class="form-control" name="phone" value="{% if patient %}{{ patient.phone }}{% endif %}">
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea class="form-control" name="message">{% if patient %}{{ patient.message }}{% endif %}</textarea>
+      </div>
+      <div class="form-group">
+        <label>Date</label>
+        <input type="date" class="form-control" name="date" value="{% if patient %}{{ patient.date }}{% endif %}">
+      </div>
+      <div class="form-group">
+        <label>Time</label>
+        <input type="time" class="form-control" name="time" value="{% if patient %}{{ patient.time }}{% endif %}">
+      </div>
+      <button type="submit" class="btn btn-main">{% if patient %}Update{% else %}Save{% endif %}</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

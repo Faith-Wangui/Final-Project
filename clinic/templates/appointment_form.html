@@ -1,0 +1,40 @@
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h2>Edit Appointment</h2>
+    <form method="post">
+      {% csrf_token %}
+      <div class="form-group">
+        <label>Doctor</label>
+        <select name="doctor" class="form-control">
+          <option value="">--Unassigned--</option>
+          {% for doc in doctors %}
+            <option value="{{ doc.id }}" {% if appointment.doctor and doc.id == appointment.doctor.id %}selected{% endif %}>
+              {{ doc.name }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Date</label>
+        <input type="date" name="date" class="form-control" value="{{ appointment.date }}">
+      </div>
+      <div class="form-group">
+        <label>Time</label>
+        <input type="time" name="time" class="form-control" value="{{ appointment.time }}">
+      </div>
+      <div class="form-group">
+        <label>Status</label>
+        <select name="status" class="form-control">
+          <option value="Pending" {% if appointment.status=="Pending" %}selected{% endif %}>Pending</option>
+          <option value="Confirmed" {% if appointment.status=="Confirmed" %}selected{% endif %}>Confirmed</option>
+          <option value="Completed" {% if appointment.status=="Completed" %}selected{% endif %}>Completed</option>
+          <option value="Cancelled" {% if appointment.status=="Cancelled" %}selected{% endif %}>Cancelled</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-main">Update Appointment</button>
+    </form>
+  </div>
+</section>
+{% endblock %}
